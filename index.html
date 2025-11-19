@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Walking in the Authority of the King | The King's Watch</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            background: #f8f9fa;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            font-family: 'Palatino', serif;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.8;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 50%, #744d9f 100%);
+            color: white;
+            padding: 6rem 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            font-family: 'Palatino', serif;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: #d4af37;
+            color: #1e3c72;
+            padding: 1rem 2.5rem;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.4);
+        }
+
+        /* Sections */
+        section {
+            padding: 5rem 0;
+        }
+
+        section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            text-align: center;
+            color: #1e3c72;
+            font-family: 'Palatino', serif;
+        }
+
+        /* Books Section */
+        .books-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .book-card {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .book-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .book-card h3 {
+            color: #1e3c72;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            font-family: 'Palatino', serif;
+        }
+
+        .book-card .subtitle {
+            color: #744d9f;
+            font-style: italic;
+            margin-bottom: 1rem;
+        }
+
+        .book-card p {
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .book-button {
+            display: inline-block;
+            background: #2a5298;
+            color: white;
+            padding: 0.8rem 1.5rem;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+
+        .book-button:hover {
+            background: #1e3c72;
+        }
+
+        /* The King's Watch Section */
+        .kings-watch {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        }
+
+        .watch-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .watch-content p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+
+        .watch-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .watch-item {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+        }
+
+        .watch-item h4 {
+            color: #744d9f;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        /* Form Section */
+        .signup-form {
+            background: white;
+            padding: 3rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            max-width: 600px;
+            margin: 3rem auto 0;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+            color: #1e3c72;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #e9ecef;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #2a5298;
+        }
+
+        .submit-button {
+            background: #d4af37;
+            color: #1e3c72;
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.3s;
+        }
+
+        .submit-button:hover {
+            background: #c49d2e;
+        }
+
+        .telegram-link {
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        .telegram-button {
+            display: inline-block;
+            background: #0088cc;
+            color: white;
+            padding: 1rem 2rem;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        .telegram-button:hover {
+            background: #006699;
+        }
+
+        /* About Section */
+        .about {
+            background: white;
+        }
+
+        .about-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .about-content p {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        /* Footer */
+        footer {
+            background: #1e3c72;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+        }
+
+        /* Mobile Menu */
+        .mobile-menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: #1e3c72;
+                flex-direction: column;
+                padding: 1rem;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .mobile-menu-toggle {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            section h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <div class="logo">The King's Watch</div>
+            <button class="mobile-menu-toggle" onclick="toggleMenu()">☰</button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#books">Books</a></li>
+                <li><a href="#join">Join</a></li>
+                <li><a href="#about">About</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>Walking in the Authority of the King</h1>
+            <p>"The days ahead will be very difficult. Only those who are led by the Spirit and immersed in Him will endure and overcome!"</p>
+            <a href="#join" class="cta-button">Join The King's Watch</a>
+        </div>
+    </section>
+
+    <section id="books">
+        <div class="container">
+            <h2>Becoming the Bride of Christ</h2>
+            <p style="text-align: center; max-width: 800px; margin: 0 auto 3rem; font-size: 1.1rem;">
+                A two-volume series exploring the covenantal relationship between God and His people, 
+                and the Church's calling to walk in divine authority in these end times.
+            </p>
+            <div class="books-grid">
+                <div class="book-card">
+                    <h3>Volume 1: Mystery of the Two Covenants</h3>
+                    <p class="subtitle">The Foundation</p>
+                    <p>
+                        Discover the profound connection between ancient Hebrew marriage customs and God's 
+                        covenantal relationship with His people. This groundbreaking exploration reveals how 
+                        the Old and New Covenants form a unified narrative of divine love and redemption.
+                    </p>
+                    <p><strong>Key Themes:</strong></p>
+                    <ul style="margin-bottom: 1.5rem; padding-left: 2rem;">
+                        <li>Biblical covenant theology</li>
+                        <li>Hebrew marriage customs as divine metaphor</li>
+                        <li>The transition from Old to New Covenant</li>
+                        <li>The Church as the Bride of Christ</li>
+                    </ul>
+                    <a href="https://books2read.com/u/mqkl29" class="book-button" target="_blank">Get This Book →</a>
+                </div>
+
+                <div class="book-card">
+                    <h3>Volume 2: Walking in the Authority of the King</h3>
+                    <p class="subtitle">The Application</p>
+                    <p>
+                        A prophetic call to the Church to awaken, prepare, and step into her God-given 
+                        authority. Built on seven pillars of divine revelation, this volume equips believers 
+                        to navigate the challenging days ahead with spiritual maturity and Kingdom power.
+                    </p>
+                    <p><strong>The Seven Pillars:</strong></p>
+                    <ul style="margin-bottom: 1.5rem; padding-left: 2rem;">
+                        <li>The Premise: A World in Labor</li>
+                        <li>The Promise: Birth of the Manchild</li>
+                        <li>The Prerequisite: End of the Grey Zone</li>
+                        <li>The Pathway: Prayerful Communion</li>
+                        <li>The Power: Fellowship of the Spirit</li>
+                        <li>The Battle: Reclaiming the Mind</li>
+                        <li>The Purpose: Walking in Authority</li>
+                    </ul>
+                    <a href="https://books2read.com/u/mvJO1l" class="book-button" target="_blank">Get This Book →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bridge Section -->
+    <section style="background: linear-gradient(135deg, #744d9f 0%, #1e3c72 100%); color: white; padding: 4rem 0;">
+        <div class="container">
+            <div style="max-width: 900px; margin: 0 auto; text-align: center;">
+                <h2 style="color: white; font-size: 2.2rem; margin-bottom: 2rem;">From Revelation to Action</h2>
+                <p style="font-size: 1.2rem; line-height: 1.8; margin-bottom: 1.5rem;">
+                    The books reveal the <strong>what</strong> and the <strong>why</strong>—the covenantal identity 
+                    of the Bride and the urgency of this hour.
+                </p>
+                <p style="font-size: 1.2rem; line-height: 1.8; margin-bottom: 1.5rem;">
+                    The King's Watch is the <strong>how</strong>—the corporate response to the prophetic call, 
+                    where those who have heard become those who <em>act</em>.
+                </p>
+                <p style="font-size: 1.3rem; font-weight: bold; margin-top: 2rem;">
+                    This is not just teaching. This is a summons.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="kings-watch" id="join">
+        <div class="container">
+            <h2>The King's Watch: A Ministry Manifesto</h2>
+            
+            <!-- Watchman's Mandate -->
+            <div style="max-width: 900px; margin: 0 auto 4rem;">
+                <h3 style="color: #744d9f; font-size: 2rem; margin-bottom: 2rem; text-align: center; font-family: 'Palatino', serif;">
+                    The Watchman's Mandate Reclaimed
+                </h3>
+                <p style="font-size: 1.1rem; line-height: 1.8; margin-bottom: 1.5rem;">
+                    The King's Watch is a <strong>global company of believers</strong>, summoned by God to restore 
+                    the watchman's charge. We are those who have heeded the warning: <em>"The days ahead will be 
+                    very difficult."</em> We recognize the shift in the spiritual atmosphere and the end of the grey zone. 
+                    We refuse to tolerate the enemy's assault on the prayer lives of God's people.
+                </p>
+                <p style="font-size: 1.1rem; line-height: 1.8; margin-bottom: 1.5rem;">
+                    Our mandate is from the court of Heaven, drawn from Ezekiel 33: <strong>to see the danger and 
+                    sound the trumpet without fail</strong>. We will not be found silent.
+                </p>
+            </div>
+
+            <!-- Sacred Purpose -->
+            <div style="background: white; padding: 3rem; border-radius: 10px; box-shadow: 0 5px 20px rgba(0,0,0,0.1); max-width: 900px; margin: 0 auto 4rem;">
+                <h3 style="color: #1e3c72; font-size: 2rem; margin-bottom: 2rem; text-align: center; font-family: 'Palatino', serif;">
+                    Our Sacred Purpose: Prepare the Bride, Usher the Day
+                </h3>
+                <p style="font-size: 1.05rem; line-height: 1.8; margin-bottom: 2rem;">
+                    The King's Watch has two unwavering purposes:
+                </p>
+                
+                <div style="margin-bottom: 2.5rem; padding-left: 1.5rem; border-left: 4px solid #d4af37;">
+                    <h4 style="color: #744d9f; font-size: 1.5rem; margin-bottom: 1rem;">
+                        1. To Prepare the Bride for Her Bridegroom
+                    </h4>
+                    <p style="font-size: 1.05rem; line-height: 1.8;">
+                        Jesus returns for a mature, radiant Bride who mirrors His heart and carries His authority. 
+                        We labor in intercession, discipleship, and prophetic declaration to awaken the Church from 
+                        complacency. We sound the alarm against compromise and call her back to her first love—to 
+                        prayerful communion and the consecrated holiness required to stand without spot before her Groom.
+                    </p>
+                </div>
+
+                <div style="padding-left: 1.5rem; border-left: 4px solid #d4af37;">
+                    <h4 style="color: #744d9f; font-size: 1.5rem; margin-bottom: 1rem;">
+                        2. To Usher in the Day of the Lord
+                    </h4>
+                    <p style="font-size: 1.05rem; line-height: 1.8;">
+                        We are not passive spectators. We are active governors, partnering with Heaven to shape the 
+                        events of the last days. We stand in the gap, enforce heaven's decrees on earth, and through 
+                        spiritual authority (exousia), contend for the manifestation of the mature huios—the sons of 
+                        God creation awaits. We are midwives to the Manchild company, and we will not rest until the 
+                        kingdoms of this world become the Kingdom of our God and of His Christ.
+                    </p>
+                </div>
+            </div>
+
+            <div class="watch-content">
+                <p style="font-size: 1.2rem; font-style: italic; margin-bottom: 3rem; color: #1e3c72;">
+                    "I am standing on the wall, and I am calling you to take your post. Together, we will 
+                    awaken the Church, prepare the Bride, and walk in the authority of the King." — Leo Gaviao
+                </p>
+
+                <div class="watch-grid">
+                    <div class="watch-item">
+                        <h4>🙏 Intercessors</h4>
+                        <p>Stand with me in consistent, targeted spiritual warfare. Hold this mission up before the King.</p>
+                    </div>
+                    <div class="watch-item">
+                        <h4>📢 Amplifiers</h4>
+                        <p>Help sound the trumpet by sharing this message in your sphere of influence.</p>
+                    </div>
+                    <div class="watch-item">
+                        <h4>🌉 Springboards</h4>
+                        <p>Ground this mission in your region, facilitating study, prayer, and community.</p>
+                    </div>
+                </div>
+
+                <div class="signup-form">
+                    <h3 style="color: #1e3c72; margin-bottom: 2rem;">Choose Your Post</h3>
+                    <form action="https://formspree.io/f/The Kings Watch" method="POST">
+                        <div class="form-group">
+                            <label for="name">Full Name *</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address *</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="location">Location (City, Country)</label>
+                            <input type="text" id="location" name="location">
+                        </div>
+                        <div class="form-group">
+                            <label for="role">I want to serve as: *</label>
+                            <select id="role" name="role" required>
+                                <option value="">Choose your calling...</option>
+                                <option value="intercessor">Intercessor (Prayer Warrior)</option>
+                                <option value="amplifier">Amplifier (Share the Message)</option>
+                                <option value="springboard">Springboard (Regional Facilitator)</option>
+                                <option value="multiple">Multiple Roles</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Share Your Heart (Optional)</label>
+                            <textarea id="message" name="message" rows="4" placeholder="What has stirred your heart? How do you feel called to serve?"></textarea>
+                        </div>
+                        <button type="submit" class="submit-button">Take My Post</button>
+                    </form>
+
+                    <div class="telegram-link">
+                        <p style="margin: 2rem 0 1rem;">Join our Telegram community for updates and fellowship:</p>
+                        <a href="https://t.me/+Y_3nOI2qmkxmNTlk" class="telegram-button" target="_blank">
+                            Join Telegram Channel →
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="about" id="about">
+        <div class="container">
+            <h2>About Leo Gaviao</h2>
+            <div class="about-content">
+                <p>
+                    Leo Gaviao is a devoted follower of Christ, a passionate advocate for Christian covenant 
+                    theology, and a prophetic voice for this generation. His calling to ministry is distinct, 
+                    focusing on making disciples of Jesus Christ and building up the Body of Christ through deep 
+                    biblical teaching and prophetic insight.
+                </p>
+                <p>
+                    With a conviction that drives him, Leo has dedicated his life to helping believers understand 
+                    their covenantal identity in Christ. His work catalyzing house churches in Zimbabwe and Malawi 
+                    reflects his belief that as believers seek the Kingdom of God, Jesus will build His Church.
+                </p>
+                <p>
+                    Leo's journey began with a prophetic encounter in 2018, when he told the Lord, "I am tired of 
+                    working for men, I want to work for you." Since then, his life has been a whirlwind of Kingdom 
+                    activity, visiting at least seven African countries on mission for the Father. Yet through it all, 
+                    he remains keenly aware of his need for God's grace and the Holy Spirit's empowerment.
+                </p>
+                <p>
+                    As a gifted communicator, Leo bridges the gap between complex theological concepts and accessible, 
+                    everyday language. His books reflect years of study, prayer, and personal transformation—not as 
+                    one who has arrived, but as a disciple learning and growing in the grace of God.
+                </p>
+                <p>
+                    Leo is married to Tsungayi, and together they have four children. As a family, they seek to honor 
+                    God in every aspect of their lives and participate in the expansion of the Kingdom of King Jesus.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Leo Gaviao | The King's Watch | All Rights Reserved</p>
+            <p style="margin-top: 0.5rem; opacity: 0.8;">
+                "Preparing for the Return of the King; Ushering in the Day of the Lord"
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.toggle('active');
+        }
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    // Close mobile menu if open
+                    document.getElementById('navLinks').classList.remove('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
